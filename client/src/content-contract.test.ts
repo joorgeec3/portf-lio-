@@ -89,8 +89,9 @@ const indexHtml = readFileSync(resolve(process.cwd(), "client/index.html"), "utf
     expect(localCoverCount).toBe(5);
     expect(homeSource).toContain('title: "Le Jardin Spa", group: "beauty"');
     expect(existsSync(resolve(process.cwd(), "client/public/assets/project-le-jardin-spa.svg"))).toBe(true);
-    expect((homeSource.match(/project12Category:/g) ?? [])).toHaveLength(5);
-    expect((homeSource.match(/project13Category:/g) ?? [])).toHaveLength(5);
+    expect((homeSource.match(/project12Category:/g) ?? [])).toHaveLength(6);
+    expect((homeSource.match(/project13Category:/g) ?? [])).toHaveLength(6);
+    expect((homeSource.match(/project14Category:/g) ?? [])).toHaveLength(6);
     expect(homeSource).toContain('title: "Josyenne Rodrigues Nails", group: "beauty"');
     expect(existsSync(resolve(process.cwd(), "client/public/assets/project-josyenne-rodrigues.svg"))).toBe(true);
   });
