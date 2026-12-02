@@ -52,9 +52,9 @@ const indexHtml = readFileSync(resolve(process.cwd(), "client/index.html"), "utf
     expect(homeSource).not.toMatch(/MOVA PARA INTERAGIR|DESLIZE PARA MOVIMENTAR/i);
     expect(homeSource).toContain('projectLive: "LIVE PROJECT"');
   });
-  it("exibe treze projetos sem Gestão Multinichos e mostra prévias em tela de computador", () => {
+  it("exibe quatorze projetos sem Gestão Multinichos e mostra prévias em tela de computador", () => {
     const cards = homeSource.match(/number: "\d{2}", title:/g) ?? [];
-    expect(cards).toHaveLength(13);
+    expect(cards).toHaveLength(14);
     for (const url of [
       "https://marianespa-crcp32cn.manus.space/",
       "https://mariantrip-ynjer5ku.manus.space/",
