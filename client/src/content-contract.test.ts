@@ -107,4 +107,22 @@ const indexHtml = readFileSync(resolve(process.cwd(), "client/index.html"), "utf
     expect(siteCss).not.toContain("#3c5548");
   });
 
+  it("incluye español como idioma completo del selector y del contacto", () => {
+    const languageKeys = (language: string) => {
+      const start = homeSource.indexOf("  " + language + ": {");
+      const end = homeSource.indexOf("\n  },", start);
+      return [...homeSource.slice(start, end).matchAll(/(?:^|,)\s*([A-Za-z][A-Za-z0-9]*)\s*:/gm)]
+        .map((match) => match[1])
+        .filter((key) => key !== language)
+        .sort();
+    };
+
+    expect(homeSource).toContain('{ value: "es", label: "Espanhol" }');
+    expect(homeSource).toContain("  es: {");
+    expect(languageKeys("es")).toEqual(languageKeys("en"));
+    expect(homeSource).toContain('heroIntro: "Creo sitios web, sistemas y aplicaciones a medida');
+    expect(homeSource).toContain('projectGroupBeauty: "Belleza, cosmética y estética"');
+    expect(homeSource).toContain('es: "🇪🇸 ¡Hola!');
+  });
+
 });
