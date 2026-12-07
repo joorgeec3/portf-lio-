@@ -453,7 +453,7 @@ export default function Home() {
   });
   const copy = COPY[language];
   const t = (key: string) => copy[key] ?? key;
-  const whatsappUrl = `https://wa.me/5575981891779?text=${encodeURIComponent(WHATSAPP_MESSAGES[language])}`;
+  const whatsappUrl = `https://wa.me/5575999445156?text=${encodeURIComponent(WHATSAPP_MESSAGES[language])}`;
   const localizedProjects = projectData.map((project) => ({
     ...project,
     category: t(project.categoryKey),
