@@ -2,10 +2,12 @@
  * Direção visual: Museu de Movimento — minimalismo editorial, branco calcário,
  * tipografia ampla e um avatar reativo como peça protagonista.
  */
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   ArrowDownRight,
+  ArrowLeft,
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   CircleArrowDown,
@@ -19,7 +21,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const LANGUAGE_OPTIONS = [
   { value: "pt-BR", label: "Português" },
@@ -72,13 +74,13 @@ const COPY: Record<LanguageCode, Copy> = {
     heroKicker: "SITES • SISTEMAS • APLICATIVOS", heroWord1: "DIGITAL", heroWord2: "PARA", heroWord3: "SER LEMBRADO.",
     heroIntro: "Crio sites, sistemas e aplicativos sob medida, sem complicação. Você me explica sua ideia e eu cuido de todo o processo até a entrega.",
     heroOnline: "Atendimento online para clientes no Brasil e em qualquer lugar do mundo.", heroSignature: "NEXCODE SYSTEMS",
-    heroBottom: "Sites, sistemas e aplicativos com", heroBottomStrong: "presença, performance e precisão.",
+    heroBottom: "Seu serviço atrai e", heroBottomStrong: "seu site fecha a venda.",
     ctaServices: "Ver serviços", ctaProjects: "Ver meus projetos", ctaReferences: "Ver feedbacks", ctaIdea: "Contar minha ideia",
     railPortfolio: "PORTFÓLIO", railWhat: "O QUE EU FAÇO", railProcess: "COMO FUNCIONA", railSelection: "SELEÇÃO", railFeedback: "DEPOIMENTO", railQuestions: "DÚVIDAS", railContact: "CONTATO",
     presenceEyebrow: "PRESENÇA QUE FUNCIONA", introTitle: "Design e código para negócios que não querem passar despercebidos.", introStatement: "Cada projeto começa com clareza de objetivo e termina em uma experiência que parece natural para quem usa — e impossível de ignorar para quem vê.",
-    specialty1Title: "Sites e presença digital", specialty1Desc: "Para apresentar sua marca, seus serviços e seus produtos de forma clara e profissional.", specialty1a: "Criação de Sites Portfólio", specialty1b: "Criação de E-Commerce", specialty1c: "Criação de Cardápio Digital", specialty1d: "Criação de lojas virtuais",
+    specialty1Title: "Sites e presença digital", specialty1Desc: "Para apresentar sua marca, seus serviços e seus produtos de forma clara e profissional.", specialty1a: "Criação de Sites Portfólio", specialty1b: "Criação de E-Commerce", specialty1c: "Criação de Cardápio Digital", specialty1d: "Criação de lojas virtuais", specialty1TermA: "Hospedagem vitalícia", specialty1TermB: "Pagamento único", specialty1TermC: "Sem mensalidades", specialty1TermD: "Pagamento após tudo finalizado",
     specialty2Title: "Automação e conexões", specialty2Desc: "Para aproximar clientes, reduzir tarefas repetitivas e conectar ferramentas do seu negócio.", specialty2a: "Gestão de tráfego pago", specialty2b: "Automação (WhatsApp, Telegram)", specialty2c: "Integração de API", specialty2d: "Atendimento inteligente com IA",
-    specialty3Title: "Gestão e sistemas", specialty3Desc: "Ferramentas para acompanhar números, organizar processos e tomar decisões com mais clareza.", specialty3a: "Painel de Gestão Financeira Empresarial", specialty3b: "Dashboard Administrativo e Gerencial", specialty3c: "Sistemas e aplicativos sob medida",
+    specialty3Title: "Gestão e sistemas", specialty3Desc: "Ferramentas para acompanhar números, organizar processos e tomar decisões com mais clareza.", specialty3a: "Painel de Gestão Financeira Empresarial", specialty3b: "Dashboard Administrativo e Gerencial", specialty3c: "Sistemas e aplicativos sob medida", specialty3d: "Criação de apps SaaS",
     processEyebrow: "SEM COMPLICAÇÃO", processTitle: "DA SUA IDEIA AO PROJETO PRONTO.", step1Title: "Você conta sua ideia", step1Desc: "Você explica o que precisa, mesmo que ainda esteja no começo.", step2Title: "Eu organizo o projeto", step2Desc: "Eu transformo sua ideia em um caminho claro para tirar tudo do papel.", step3Title: "Você acompanha", step3Desc: "Você acompanha as etapas e participa das decisões importantes.", step4Title: "Tudo pronto", step4Desc: "Você recebe a solução funcionando e pronta para usar.",
     selectionEyebrow: "PROJETOS SELECIONADOS", projectsTitle: "Veja projetos reais sem complicação.", projectsIntro: "Escolha um projeto, veja o resultado e abra o site quando quiser.", projectLive: "PROJETO NO AR", viewProject: "Ver projeto",
     project1Category: "Site profissional", project1Desc: "Site em português simples para apresentar o salão, divulgar seus serviços e facilitar o contato com novas clientes.", project2Category: "Site personalizado", project2Desc: "Site claro e elegante para apresentar serviços, portfólio e caminhos simples para novas reservas.", project3Category: "Site de beleza e atendimento", project3Desc: "Experiência premium para apresentar serviços, fortalecer a marca e facilitar o agendamento online.",
@@ -121,8 +123,8 @@ const COPY: Record<LanguageCode, Copy> = {
     repoNoLink: "Projeto documentado no GitHub. Ainda não existe demonstração pública confirmada.",
 
     navServices: "Serviços", navProjects: "Projetos", navFeedback: "Feedbacks", navProcess: "Como funciona", navContact: "Contacto", chooseLanguage: "Escolher idioma", letsTalk: "Vamos conversar", openMenu: "Abrir menu", closeMenu: "Fechar menu", mobileReferences: "Feedbacks",
-    heroKicker: "SITES • SISTEMAS • APLICAÇÕES", heroWord1: "DIGITAL", heroWord2: "PARA", heroWord3: "SER LEMBRADO.", heroIntro: "Crio sites, sistemas e aplicações à medida, sem complicações. Explica-me a sua ideia e trato de todo o processo até à entrega.", heroOnline: "Atendimento online para clientes no Brasil e em qualquer parte do mundo.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Sites, sistemas e aplicações com", heroBottomStrong: "presença, desempenho e precisão.", ctaServices: "Ver serviços", ctaProjects: "Ver os meus projetos", ctaReferences: "Ver feedbacks", ctaIdea: "Contar-me a sua ideia",
-    railPortfolio: "PORTFÓLIO", railWhat: "O QUE FAÇO", railProcess: "COMO FUNCIONA", railSelection: "SELEÇÃO", railFeedback: "TESTEMUNHO", railQuestions: "DÚVIDAS", railContact: "CONTACTO", presenceEyebrow: "PRESENÇA QUE FUNCIONA", introTitle: "Design e código para negócios que não querem passar despercebidos.", introStatement: "Cada projeto começa com um objetivo claro e termina numa experiência natural para quem utiliza — e impossível de ignorar para quem vê.", specialty1Title: "Sites e presença digital", specialty1Desc: "Para apresentar a sua marca, os seus serviços e os seus produtos de forma clara e profissional.", specialty1a: "Criação de Sites Portfólio", specialty1b: "Criação de E-Commerce", specialty1c: "Criação de Menu Digital", specialty1d: "Criação de lojas online", specialty2Title: "Automação e ligações", specialty2Desc: "Para aproximar clientes, reduzir tarefas repetitivas e ligar as ferramentas do seu negócio.", specialty2a: "Gestão de tráfego pago", specialty2b: "Automação (WhatsApp, Telegram)", specialty2c: "Integração de API", specialty2d: "Atendimento inteligente com IA", specialty3Title: "Gestão e sistemas", specialty3Desc: "Ferramentas para acompanhar números, organizar processos e tomar decisões com mais clareza.", specialty3a: "Painel de Gestão Financeira Empresarial", specialty3b: "Dashboard Administrativo e de Gestão", specialty3c: "Sistemas e aplicações à medida",
+    heroKicker: "SITES • SISTEMAS • APLICAÇÕES", heroWord1: "DIGITAL", heroWord2: "PARA", heroWord3: "SER LEMBRADO.", heroIntro: "Crio sites, sistemas e aplicações à medida, sem complicações. Explica-me a sua ideia e trato de todo o processo até à entrega.", heroOnline: "Atendimento online para clientes no Brasil e em qualquer parte do mundo.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "O seu serviço atrai e", heroBottomStrong: "o seu site fecha a venda.", ctaServices: "Ver serviços", ctaProjects: "Ver os meus projetos", ctaReferences: "Ver feedbacks", ctaIdea: "Contar-me a sua ideia",
+    railPortfolio: "PORTFÓLIO", railWhat: "O QUE FAÇO", railProcess: "COMO FUNCIONA", railSelection: "SELEÇÃO", railFeedback: "TESTEMUNHO", railQuestions: "DÚVIDAS", railContact: "CONTACTO", presenceEyebrow: "PRESENÇA QUE FUNCIONA", introTitle: "Design e código para negócios que não querem passar despercebidos.", introStatement: "Cada projeto começa com um objetivo claro e termina numa experiência natural para quem utiliza — e impossível de ignorar para quem vê.", specialty1Title: "Sites e presença digital", specialty1Desc: "Para apresentar a sua marca, os seus serviços e os seus produtos de forma clara e profissional.", specialty1a: "Criação de Sites Portfólio", specialty1b: "Criação de E-Commerce", specialty1c: "Criação de Menu Digital", specialty1d: "Criação de lojas online", specialty1TermA: "Alojamento vitalício", specialty1TermB: "Pagamento único", specialty1TermC: "Sem mensalidades", specialty1TermD: "Pagamento após tudo finalizado", specialty2Title: "Automação e ligações", specialty2Desc: "Para aproximar clientes, reduzir tarefas repetitivas e ligar as ferramentas do seu negócio.", specialty2a: "Gestão de tráfego pago", specialty2b: "Automação (WhatsApp, Telegram)", specialty2c: "Integração de API", specialty2d: "Atendimento inteligente com IA", specialty3Title: "Gestão e sistemas", specialty3Desc: "Ferramentas para acompanhar números, organizar processos e tomar decisões com mais clareza.", specialty3a: "Painel de Gestão Financeira Empresarial", specialty3b: "Dashboard Administrativo e de Gestão", specialty3c: "Sistemas e aplicações à medida", specialty3d: "Criação de apps SaaS",
     processEyebrow: "SEM COMPLICAÇÕES", processTitle: "DA SUA IDEIA AO PROJETO PRONTO.", step1Title: "Conta a sua ideia", step1Desc: "Explica o que precisa, mesmo que ainda esteja no início.", step2Title: "Organizo o projeto", step2Desc: "Transformo a sua ideia num caminho claro para tirar tudo do papel.", step3Title: "Acompanha", step3Desc: "Acompanha cada etapa e participa nas decisões importantes.", step4Title: "Tudo pronto", step4Desc: "Recebe a solução a funcionar e pronta a utilizar.", selectionEyebrow: "PROJETOS SELECIONADOS", projectsTitle: "Veja projetos reais sem complicações.", projectsIntro: "Escolha um projeto, veja o resultado e abra o site quando quiser.", projectLive: "PROJETO ONLINE", viewProject: "Ver projeto", project1Category: "Site profissional", project1Desc: "Site simples para apresentar o salão, divulgar os serviços e facilitar o contacto com novas clientes.", project2Category: "Site personalizado", project2Desc: "Site claro e elegante para apresentar serviços, portfólio e caminhos simples para novas reservas.", project3Category: "Site de beleza e atendimento", project3Desc: "Experiência premium para apresentar serviços, reforçar a marca e facilitar o agendamento online.", realReference: "REFERÊNCIA REAL · MARA HAIR", feedbackTitle: "O que uma cliente disse depois de receber o projeto.", quote: "“Estou muito feliz com o seu trabalho”", maraCaption: "Mensagem recebida depois da entrega · Mara Hair", daniCaption: "Feedback visual do projeto · Dani Caye Beauty", cibellyCaption: "Feedback visual do projeto · Cibelly Studio", questionsEyebrow: "ANTES DE COMEÇAR", faqTitle: "Dúvidas comuns, respostas simples.", faq1q: "Preciso de perceber de tecnologia?", faq1a: "Não. Só precisa de explicar o que pretende; eu trato da parte técnica.", faq2q: "Preciso de ter textos e imagens prontos?", faq2a: "Não necessariamente. Podemos organizar o que já existe e definir juntos o que falta.", faq3q: "Como funciona o acompanhamento?", faq3a: "Acompanha cada etapa com explicações claras e aprova as decisões importantes.", faq4q: "Atende outros países?", faq4a: "Sim. O atendimento é online para clientes no Brasil e em qualquer parte do mundo.", faq5q: "Como funciona o orçamento?", faq5a: "Conta a sua ideia e preparo uma proposta clara e personalizada.", contactEyebrow: "SE A IDEIA IMPORTA, O ACABAMENTO TAMBÉM.", contactTitle: "Vamos criar algo que a sua marca vai querer assinar.", contactDesc: "Não precisa de chegar com tudo definido. Fale-me do seu negócio e ajudo a transformar a sua ideia numa solução profissional.", contactCta: "Explicar a minha ideia no WhatsApp", footerServices: "Sites · Sistemas · Aplicações", footerBuilt: "Construído com precisão.", brandAlt: "Símbolo geométrico da marca", avatarAlt: "Cabeça 3D estilizada do programador", contactAlt: "Escultura abstrata de anéis interligados", maraAlt: "Captura de uma conversa de WhatsApp com a cliente Mara Hair", daniAlt: "Captura de uma conversa de WhatsApp com a cliente Dani Caye Beauty", cibellyAlt: "Captura de mensagens de voz e feedback da cliente Cibelly",
   },
   en: {
@@ -159,7 +161,7 @@ const COPY: Record<LanguageCode, Copy> = {
     closeDetails: "Close details",
     repoNoLink: "This project is documented on GitHub. No verified public demo is available yet.",
 
-    navServices: "Services", navProjects: "Projects", navFeedback: "Feedback", navProcess: "How it works", navContact: "Contact", chooseLanguage: "Choose language", letsTalk: "Let's talk", openMenu: "Open menu", closeMenu: "Close menu", mobileReferences: "Feedback", heroKicker: "WEBSITES • SYSTEMS • APPS", heroWord1: "DIGITAL", heroWord2: "TO BE", heroWord3: "REMEMBERED.", heroIntro: "I create custom websites, systems and apps without complications. You share your idea and I take care of the whole process until delivery.", heroOnline: "Online service for clients in Brazil and anywhere in the world.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Websites, systems and apps with", heroBottomStrong: "presence, performance and precision.", ctaServices: "View services", ctaProjects: "View my projects", ctaReferences: "View feedback", ctaIdea: "Share my idea", railPortfolio: "PORTFOLIO", railWhat: "WHAT I DO", railProcess: "HOW IT WORKS", railSelection: "SELECTION", railFeedback: "TESTIMONIAL", railQuestions: "QUESTIONS", railContact: "CONTACT", presenceEyebrow: "PRESENCE THAT WORKS", introTitle: "Design and code for businesses that refuse to go unnoticed.", introStatement: "Every project starts with a clear goal and ends in an experience that feels natural to use — and impossible to ignore.", specialty1Title: "Websites and digital presence", specialty1Desc: "To present your brand, services and products clearly and professionally.", specialty1a: "Portfolio Website Creation", specialty1b: "E-Commerce Creation", specialty1c: "Digital Menu Creation", specialty1d: "Online store development", specialty2Title: "Automation and connections", specialty2Desc: "To get closer to customers, reduce repetitive tasks and connect your business tools.", specialty2a: "Paid advertising management", specialty2b: "Automation (WhatsApp, Telegram)", specialty2c: "API integration", specialty2d: "AI-powered customer service", specialty3Title: "Management and systems", specialty3Desc: "Tools to track numbers, organize processes and make clearer decisions.", specialty3a: "Business Financial Management Panel", specialty3b: "Administrative and Management Dashboard", specialty3c: "Custom systems and apps", processEyebrow: "NO COMPLICATIONS", processTitle: "FROM YOUR IDEA TO A READY PROJECT.", step1Title: "You share your idea", step1Desc: "Explain what you need, even if you are just getting started.", step2Title: "I organize the project", step2Desc: "I turn your idea into a clear path to bring it to life.", step3Title: "You follow along", step3Desc: "You follow each stage and take part in the important decisions.", step4Title: "Everything ready", step4Desc: "You receive a working solution ready to use.", selectionEyebrow: "SELECTED PROJECTS", projectsTitle: "See real projects without the hassle.", projectsIntro: "Choose a project, see the result and open the website whenever you want.", projectLive: "LIVE PROJECT", viewProject: "View project", project1Category: "Professional website", project1Desc: "A simple website to present the salon, promote its services and make it easier for new clients to get in touch.", project2Category: "Custom website", project2Desc: "A clear, elegant website to present services, portfolio and simple paths to new bookings.", project3Category: "Beauty and booking website", project3Desc: "A premium experience to present services, strengthen the brand and make online booking easier.", realReference: "REAL TESTIMONIAL · MARA HAIR", feedbackTitle: "What a client said after receiving the project.", quote: "“I am very happy with your work”", maraCaption: "Message received after delivery · Mara Hair", daniCaption: "Project feedback · Dani Caye Beauty", cibellyCaption: "Project feedback · Cibelly Studio", questionsEyebrow: "BEFORE WE START", faqTitle: "Common questions, simple answers.", faq1q: "Do I need to understand technology?", faq1a: "No. You only need to explain what you want; I take care of the technical side.", faq2q: "Do I need to have text and images ready?", faq2a: "Not necessarily. We can organize what already exists and define what is still missing together.", faq3q: "How does the follow-up work?", faq3a: "You follow every stage with clear explanations and approve the important decisions.", faq4q: "Do you serve other countries?", faq4a: "Yes. I work online with clients in Brazil and anywhere in the world.", faq5q: "How does the quote work?", faq5a: "You share your idea and I prepare a clear, personalized proposal.", contactEyebrow: "WHEN THE IDEA MATTERS, SO DOES THE FINISH.", contactTitle: "Let's create something your brand will be proud to sign.", contactDesc: "You do not need to arrive with everything defined. Tell me about your business and I will help turn your idea into a professional solution.", contactCta: "Explain my idea on WhatsApp", footerServices: "Websites · Systems · Apps", footerBuilt: "Built with precision.", brandAlt: "Geometric brand symbol", avatarAlt: "Stylized 3D developer head", contactAlt: "Abstract sculpture of interlocking rings", maraAlt: "WhatsApp conversation screenshot with Mara Hair", daniAlt: "WhatsApp conversation screenshot with Dani Caye Beauty", cibellyAlt: "Voice messages and feedback screenshot from Cibelly",
+    navServices: "Services", navProjects: "Projects", navFeedback: "Feedback", navProcess: "How it works", navContact: "Contact", chooseLanguage: "Choose language", letsTalk: "Let's talk", openMenu: "Open menu", closeMenu: "Close menu", mobileReferences: "Feedback", heroKicker: "WEBSITES • SYSTEMS • APPS", heroWord1: "DIGITAL", heroWord2: "TO BE", heroWord3: "REMEMBERED.", heroIntro: "I create custom websites, systems and apps without complications. You share your idea and I take care of the whole process until delivery.", heroOnline: "Online service for clients in Brazil and anywhere in the world.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Your service attracts and", heroBottomStrong: "your website closes the sale.", ctaServices: "View services", ctaProjects: "View my projects", ctaReferences: "View feedback", ctaIdea: "Share my idea", railPortfolio: "PORTFOLIO", railWhat: "WHAT I DO", railProcess: "HOW IT WORKS", railSelection: "SELECTION", railFeedback: "TESTIMONIAL", railQuestions: "QUESTIONS", railContact: "CONTACT", presenceEyebrow: "PRESENCE THAT WORKS", introTitle: "Design and code for businesses that refuse to go unnoticed.", introStatement: "Every project starts with a clear goal and ends in an experience that feels natural to use — and impossible to ignore.", specialty1Title: "Websites and digital presence", specialty1Desc: "To present your brand, services and products clearly and professionally.", specialty1a: "Portfolio Website Creation", specialty1b: "E-Commerce Creation", specialty1c: "Digital Menu Creation", specialty1d: "Online store development", specialty1TermA: "Lifetime hosting", specialty1TermB: "One-time payment", specialty1TermC: "No monthly fees", specialty1TermD: "Payment only after everything is finished", specialty2Title: "Automation and connections", specialty2Desc: "To get closer to customers, reduce repetitive tasks and connect your business tools.", specialty2a: "Paid advertising management", specialty2b: "Automation (WhatsApp, Telegram)", specialty2c: "API integration", specialty2d: "AI-powered customer service", specialty3Title: "Management and systems", specialty3Desc: "Tools to track numbers, organize processes and make clearer decisions.", specialty3a: "Business Financial Management Panel", specialty3b: "Administrative and Management Dashboard", specialty3c: "Custom systems and apps", specialty3d: "SaaS app development", processEyebrow: "NO COMPLICATIONS", processTitle: "FROM YOUR IDEA TO A READY PROJECT.", step1Title: "You share your idea", step1Desc: "Explain what you need, even if you are just getting started.", step2Title: "I organize the project", step2Desc: "I turn your idea into a clear path to bring it to life.", step3Title: "You follow along", step3Desc: "You follow each stage and take part in the important decisions.", step4Title: "Everything ready", step4Desc: "You receive a working solution ready to use.", selectionEyebrow: "SELECTED PROJECTS", projectsTitle: "See real projects without the hassle.", projectsIntro: "Choose a project, see the result and open the website whenever you want.", projectLive: "LIVE PROJECT", viewProject: "View project", project1Category: "Professional website", project1Desc: "A simple website to present the salon, promote its services and make it easier for new clients to get in touch.", project2Category: "Custom website", project2Desc: "A clear, elegant website to present services, portfolio and simple paths to new bookings.", project3Category: "Beauty and booking website", project3Desc: "A premium experience to present services, strengthen the brand and make online booking easier.", realReference: "REAL TESTIMONIAL · MARA HAIR", feedbackTitle: "What a client said after receiving the project.", quote: "“I am very happy with your work”", maraCaption: "Message received after delivery · Mara Hair", daniCaption: "Project feedback · Dani Caye Beauty", cibellyCaption: "Project feedback · Cibelly Studio", questionsEyebrow: "BEFORE WE START", faqTitle: "Common questions, simple answers.", faq1q: "Do I need to understand technology?", faq1a: "No. You only need to explain what you want; I take care of the technical side.", faq2q: "Do I need to have text and images ready?", faq2a: "Not necessarily. We can organize what already exists and define what is still missing together.", faq3q: "How does the follow-up work?", faq3a: "You follow every stage with clear explanations and approve the important decisions.", faq4q: "Do you serve other countries?", faq4a: "Yes. I work online with clients in Brazil and anywhere in the world.", faq5q: "How does the quote work?", faq5a: "You share your idea and I prepare a clear, personalized proposal.", contactEyebrow: "WHEN THE IDEA MATTERS, SO DOES THE FINISH.", contactTitle: "Let's create something your brand will be proud to sign.", contactDesc: "You do not need to arrive with everything defined. Tell me about your business and I will help turn your idea into a professional solution.", contactCta: "Explain my idea on WhatsApp", footerServices: "Websites · Systems · Apps", footerBuilt: "Built with precision.", brandAlt: "Geometric brand symbol", avatarAlt: "Stylized 3D developer head", contactAlt: "Abstract sculpture of interlocking rings", maraAlt: "WhatsApp conversation screenshot with Mara Hair", daniAlt: "WhatsApp conversation screenshot with Dani Caye Beauty", cibellyAlt: "Voice messages and feedback screenshot from Cibelly",
   },
   es: {
     project4Category: "Sitio web de belleza y formación",
@@ -196,12 +198,12 @@ const COPY: Record<LanguageCode, Copy> = {
     repoNoLink: "Este proyecto está documentado en GitHub. Todavía no hay una demostración pública confirmada.",
 
     navServices: "Servicios", navProjects: "Proyectos", navFeedback: "Opiniones", navProcess: "Cómo funciona", navContact: "Contacto", chooseLanguage: "Elegir idioma", letsTalk: "Hablemos", openMenu: "Abrir menú", closeMenu: "Cerrar menú", mobileReferences: "Opiniones",
-    heroKicker: "SITIOS WEB • SISTEMAS • APLICACIONES", heroWord1: "DIGITAL", heroWord2: "PARA", heroWord3: "SER RECORDADO.", heroIntro: "Creo sitios web, sistemas y aplicaciones a medida, sin complicaciones. Me cuentas tu idea y me encargo de todo el proceso hasta la entrega.", heroOnline: "Atención online para clientes en Brasil y en cualquier parte del mundo.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Sitios web, sistemas y aplicaciones con", heroBottomStrong: "presencia, rendimiento y precisión.", ctaServices: "Ver servicios", ctaProjects: "Ver mis proyectos", ctaReferences: "Ver opiniones", ctaIdea: "Contar mi idea",
+    heroKicker: "SITIOS WEB • SISTEMAS • APLICACIONES", heroWord1: "DIGITAL", heroWord2: "PARA", heroWord3: "SER RECORDADO.", heroIntro: "Creo sitios web, sistemas y aplicaciones a medida, sin complicaciones. Me cuentas tu idea y me encargo de todo el proceso hasta la entrega.", heroOnline: "Atención online para clientes en Brasil y en cualquier parte del mundo.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Tu servicio atrae y", heroBottomStrong: "tu sitio web cierra la venta.", ctaServices: "Ver servicios", ctaProjects: "Ver mis proyectos", ctaReferences: "Ver opiniones", ctaIdea: "Contar mi idea",
     railPortfolio: "PORTAFOLIO", railWhat: "QUÉ HAGO", railProcess: "CÓMO FUNCIONA", railSelection: "SELECCIÓN", railFeedback: "TESTIMONIO", railQuestions: "PREGUNTAS", railContact: "CONTACTO",
     presenceEyebrow: "PRESENCIA QUE FUNCIONA", introTitle: "Diseño y código para negocios que no quieren pasar desapercibidos.", introStatement: "Cada proyecto comienza con un objetivo claro y termina en una experiencia natural para quien la usa e imposible de ignorar para quien la ve.",
-    specialty1Title: "Sitios web y presencia digital", specialty1Desc: "Para presentar tu marca, tus servicios y tus productos de forma clara y profesional.", specialty1a: "Creación de sitios web tipo portafolio", specialty1b: "Creación de comercio electrónico", specialty1c: "Creación de menús digitales", specialty1d: "Creación de tiendas online",
+    specialty1Title: "Sitios web y presencia digital", specialty1Desc: "Para presentar tu marca, tus servicios y tus productos de forma clara y profesional.", specialty1a: "Creación de sitios web tipo portafolio", specialty1b: "Creación de comercio electrónico", specialty1c: "Creación de menús digitales", specialty1d: "Creación de tiendas online", specialty1TermA: "Alojamiento de por vida", specialty1TermB: "Pago único", specialty1TermC: "Sin mensualidades", specialty1TermD: "Pago solo después de todo terminado",
     specialty2Title: "Automatización y conexiones", specialty2Desc: "Para acercarte a tus clientes, reducir tareas repetitivas y conectar las herramientas de tu negocio.", specialty2a: "Gestión de publicidad digital", specialty2b: "Automatización (WhatsApp, Telegram)", specialty2c: "Integración de API", specialty2d: "Atención inteligente con IA",
-    specialty3Title: "Gestión y sistemas", specialty3Desc: "Herramientas para seguir los números, organizar procesos y tomar decisiones con mayor claridad.", specialty3a: "Panel de gestión financiera empresarial", specialty3b: "Panel administrativo y de gestión", specialty3c: "Sistemas y aplicaciones a medida",
+    specialty3Title: "Gestión y sistemas", specialty3Desc: "Herramientas para seguir los números, organizar procesos y tomar decisiones con mayor claridad.", specialty3a: "Panel de gestión financiera empresarial", specialty3b: "Panel administrativo y de gestión", specialty3c: "Sistemas y aplicaciones a medida", specialty3d: "Creación de apps SaaS",
     processEyebrow: "SIN COMPLICACIONES", processTitle: "DE TU IDEA AL PROYECTO LISTO.", step1Title: "Me cuentas tu idea", step1Desc: "Me explicas qué necesitas, aunque todavía estés dando los primeros pasos.", step2Title: "Organizo el proyecto", step2Desc: "Transformo tu idea en un plan claro para hacerla realidad.", step3Title: "Sigues el proceso", step3Desc: "Acompañas cada etapa y participas en las decisiones importantes.", step4Title: "Todo listo", step4Desc: "Recibes una solución funcional y lista para usar.",
     selectionEyebrow: "PROYECTOS SELECCIONADOS", projectsTitle: "Descubre proyectos reales sin complicaciones.", projectsIntro: "Elige un proyecto, conoce el resultado y visita el sitio cuando quieras.", projectLive: "PROYECTO EN LÍNEA", viewProject: "Ver proyecto",
     project1Category: "Sitio web profesional", project1Desc: "Un sitio sencillo para presentar el salón, promocionar sus servicios y facilitar el contacto con nuevas clientas.", project2Category: "Sitio web personalizado", project2Desc: "Un sitio claro y elegante para presentar servicios, portafolio y facilitar nuevas reservas.", project3Category: "Sitio web de belleza y reservas", project3Desc: "Una experiencia premium para presentar servicios, fortalecer la marca y facilitar las reservas online.",
@@ -243,7 +245,7 @@ const COPY: Record<LanguageCode, Copy> = {
     closeDetails: "Fermer",
     repoNoLink: "Projet documenté sur GitHub. Aucune démonstration publique vérifiée n'est encore disponible.",
 
-    navServices: "Services", navProjects: "Projets", navFeedback: "Avis clients", navProcess: "Comment ça marche", navContact: "Contact", chooseLanguage: "Choisir la langue", letsTalk: "Parlons-en", openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu", mobileReferences: "Avis clients", heroKicker: "SITES • SYSTÈMES • APPLICATIONS", heroWord1: "DIGITAL", heroWord2: "À", heroWord3: "RETENIR.", heroIntro: "Je crée des sites, des systèmes et des applications sur mesure, sans complication. Vous expliquez votre idée et je m'occupe de tout jusqu'à la livraison.", heroOnline: "Service en ligne pour les clients au Brésil et partout dans le monde.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Des sites, systèmes et applications avec", heroBottomStrong: "présence, performance et précision.", ctaServices: "Voir les services", ctaProjects: "Voir mes projets", ctaReferences: "Voir les avis", ctaIdea: "Partager mon idée", railPortfolio: "PORTFOLIO", railWhat: "CE QUE JE FAIS", railProcess: "COMMENT ÇA MARCHE", railSelection: "SÉLECTION", railFeedback: "TÉMOIGNAGE", railQuestions: "QUESTIONS", railContact: "CONTACT", presenceEyebrow: "UNE PRÉSENCE QUI FONCTIONNE", introTitle: "Design et code pour les entreprises qui refusent de passer inaperçues.", introStatement: "Chaque projet commence par un objectif clair et se termine par une expérience naturelle à utiliser — et impossible à ignorer.", specialty1Title: "Sites et présence numérique", specialty1Desc: "Pour présenter votre marque, vos services et vos produits de façon claire et professionnelle.", specialty1a: "Création de site portfolio", specialty1b: "Création d'e-commerce", specialty1c: "Création de menu digital", specialty1d: "Création de boutiques en ligne", specialty2Title: "Automatisation et connexions", specialty2Desc: "Pour rapprocher les clients, réduire les tâches répétitives et connecter vos outils.", specialty2a: "Gestion de publicité payante", specialty2b: "Automatisation (WhatsApp, Telegram)", specialty2c: "Intégration API", specialty2d: "Service client intelligent avec IA", specialty3Title: "Gestion et systèmes", specialty3Desc: "Des outils pour suivre les chiffres, organiser les processus et décider plus clairement.", specialty3a: "Panneau de gestion financière", specialty3b: "Tableau de bord administratif et de gestion", specialty3c: "Systèmes et applications sur mesure", processEyebrow: "SANS COMPLICATION", processTitle: "DE VOTRE IDÉE AU PROJET PRÊT.", step1Title: "Vous expliquez votre idée", step1Desc: "Dites ce dont vous avez besoin, même si vous débutez.", step2Title: "J'organise le projet", step2Desc: "Je transforme votre idée en un chemin clair pour la réaliser.", step3Title: "Vous suivez l'avancement", step3Desc: "Vous suivez chaque étape et participez aux décisions importantes.", step4Title: "Tout est prêt", step4Desc: "Vous recevez une solution fonctionnelle, prête à l'emploi.", selectionEyebrow: "PROJETS SÉLECTIONNÉS", projectsTitle: "Découvrez de vrais projets, simplement.", projectsIntro: "Choisissez un projet, voyez le résultat et ouvrez le site quand vous le souhaitez.", projectLive: "PROJET EN LIGNE", viewProject: "Voir le projet", project1Category: "Site professionnel", project1Desc: "Un site simple pour présenter le salon, ses services et faciliter le contact avec de nouvelles clientes.", project2Category: "Site personnalisé", project2Desc: "Un site clair et élégant pour présenter les services, le portfolio et faciliter les réservations.", project3Category: "Site beauté et réservation", project3Desc: "Une expérience premium pour présenter les services, renforcer la marque et faciliter les rendez-vous en ligne.", realReference: "TÉMOIGNAGE RÉEL · MARA HAIR", feedbackTitle: "Ce qu'une cliente a dit après avoir reçu le projet.", quote: "« Je suis très heureuse de votre travail »", maraCaption: "Message reçu après la livraison · Mara Hair", daniCaption: "Retour sur le projet · Dani Caye Beauty", cibellyCaption: "Retour sur le projet · Cibelly Studio", questionsEyebrow: "AVANT DE COMMENCER", faqTitle: "Questions fréquentes, réponses simples.", faq1q: "Dois-je comprendre la technologie ?", faq1a: "Non. Il suffit d'expliquer ce que vous souhaitez ; je m'occupe de la partie technique.", faq2q: "Dois-je avoir les textes et les images prêts ?", faq2a: "Pas forcément. Nous pouvons organiser ce qui existe déjà et définir ensemble ce qui manque.", faq3q: "Comment se passe le suivi ?", faq3a: "Vous suivez chaque étape avec des explications claires et validez les décisions importantes.", faq4q: "Travaillez-vous avec d'autres pays ?", faq4a: "Oui. Je travaille en ligne avec des clients au Brésil et partout dans le monde.", faq5q: "Comment fonctionne le devis ?", faq5a: "Vous partagez votre idée et je prépare une proposition claire et personnalisée.", contactEyebrow: "QUAND L'IDÉE COMPTE, LA FINITION AUSSI.", contactTitle: "Créons quelque chose que votre marque sera fière de signer.", contactDesc: "Vous n'avez pas besoin d'arriver avec tout défini. Parlez-moi de votre activité et je vous aide à transformer votre idée en solution professionnelle.", contactCta: "Expliquer mon idée sur WhatsApp", footerServices: "Sites · Systèmes · Applications", footerBuilt: "Construit avec précision.", brandAlt: "Symbole géométrique de la marque", avatarAlt: "Tête 3D stylisée du développeur", contactAlt: "Sculpture abstraite d'anneaux entrelacés", maraAlt: "Capture d'une conversation WhatsApp avec Mara Hair", daniAlt: "Capture d'une conversation WhatsApp avec Dani Caye Beauty", cibellyAlt: "Capture de messages vocaux et de retours de Cibelly",
+    navServices: "Services", navProjects: "Projets", navFeedback: "Avis clients", navProcess: "Comment ça marche", navContact: "Contact", chooseLanguage: "Choisir la langue", letsTalk: "Parlons-en", openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu", mobileReferences: "Avis clients", heroKicker: "SITES • SYSTÈMES • APPLICATIONS", heroWord1: "DIGITAL", heroWord2: "À", heroWord3: "RETENIR.", heroIntro: "Je crée des sites, des systèmes et des applications sur mesure, sans complication. Vous expliquez votre idée et je m'occupe de tout jusqu'à la livraison.", heroOnline: "Service en ligne pour les clients au Brésil et partout dans le monde.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Votre service attire et", heroBottomStrong: "votre site conclut la vente.", ctaServices: "Voir les services", ctaProjects: "Voir mes projets", ctaReferences: "Voir les avis", ctaIdea: "Partager mon idée", railPortfolio: "PORTFOLIO", railWhat: "CE QUE JE FAIS", railProcess: "COMMENT ÇA MARCHE", railSelection: "SÉLECTION", railFeedback: "TÉMOIGNAGE", railQuestions: "QUESTIONS", railContact: "CONTACT", presenceEyebrow: "UNE PRÉSENCE QUI FONCTIONNE", introTitle: "Design et code pour les entreprises qui refusent de passer inaperçues.", introStatement: "Chaque projet commence par un objectif clair et se termine par une expérience naturelle à utiliser — et impossible à ignorer.", specialty1Title: "Sites et présence numérique", specialty1Desc: "Pour présenter votre marque, vos services et vos produits de façon claire et professionnelle.", specialty1a: "Création de site portfolio", specialty1b: "Création d'e-commerce", specialty1c: "Création de menu digital", specialty1d: "Création de boutiques en ligne", specialty1TermA: "Hébergement à vie", specialty1TermB: "Paiement unique", specialty1TermC: "Sans mensualités", specialty1TermD: "Paiement seulement après tout terminé", specialty2Title: "Automatisation et connexions", specialty2Desc: "Pour rapprocher les clients, réduire les tâches répétitives et connecter vos outils.", specialty2a: "Gestion de publicité payante", specialty2b: "Automatisation (WhatsApp, Telegram)", specialty2c: "Intégration API", specialty2d: "Service client intelligent avec IA", specialty3Title: "Gestion et systèmes", specialty3Desc: "Des outils pour suivre les chiffres, organiser les processus et décider plus clairement.", specialty3a: "Panneau de gestion financière", specialty3b: "Tableau de bord administratif et de gestion", specialty3c: "Systèmes et applications sur mesure", specialty3d: "Création d'applications SaaS", processEyebrow: "SANS COMPLICATION", processTitle: "DE VOTRE IDÉE AU PROJET PRÊT.", step1Title: "Vous expliquez votre idée", step1Desc: "Dites ce dont vous avez besoin, même si vous débutez.", step2Title: "J'organise le projet", step2Desc: "Je transforme votre idée en un chemin clair pour la réaliser.", step3Title: "Vous suivez l'avancement", step3Desc: "Vous suivez chaque étape et participez aux décisions importantes.", step4Title: "Tout est prêt", step4Desc: "Vous recevez une solution fonctionnelle, prête à l'emploi.", selectionEyebrow: "PROJETS SÉLECTIONNÉS", projectsTitle: "Découvrez de vrais projets, simplement.", projectsIntro: "Choisissez un projet, voyez le résultat et ouvrez le site quand vous le souhaitez.", projectLive: "PROJET EN LIGNE", viewProject: "Voir le projet", project1Category: "Site professionnel", project1Desc: "Un site simple pour présenter le salon, ses services et faciliter le contact avec de nouvelles clientes.", project2Category: "Site personnalisé", project2Desc: "Un site clair et élégant pour présenter les services, le portfolio et faciliter les réservations.", project3Category: "Site beauté et réservation", project3Desc: "Une expérience premium pour présenter les services, renforcer la marque et faciliter les rendez-vous en ligne.", realReference: "TÉMOIGNAGE RÉEL · MARA HAIR", feedbackTitle: "Ce qu'une cliente a dit après avoir reçu le projet.", quote: "« Je suis très heureuse de votre travail »", maraCaption: "Message reçu après la livraison · Mara Hair", daniCaption: "Retour sur le projet · Dani Caye Beauty", cibellyCaption: "Retour sur le projet · Cibelly Studio", questionsEyebrow: "AVANT DE COMMENCER", faqTitle: "Questions fréquentes, réponses simples.", faq1q: "Dois-je comprendre la technologie ?", faq1a: "Non. Il suffit d'expliquer ce que vous souhaitez ; je m'occupe de la partie technique.", faq2q: "Dois-je avoir les textes et les images prêts ?", faq2a: "Pas forcément. Nous pouvons organiser ce qui existe déjà et définir ensemble ce qui manque.", faq3q: "Comment se passe le suivi ?", faq3a: "Vous suivez chaque étape avec des explications claires et validez les décisions importantes.", faq4q: "Travaillez-vous avec d'autres pays ?", faq4a: "Oui. Je travaille en ligne avec des clients au Brésil et partout dans le monde.", faq5q: "Comment fonctionne le devis ?", faq5a: "Vous partagez votre idée et je prépare une proposition claire et personnalisée.", contactEyebrow: "QUAND L'IDÉE COMPTE, LA FINITION AUSSI.", contactTitle: "Créons quelque chose que votre marque sera fière de signer.", contactDesc: "Vous n'avez pas besoin d'arriver avec tout défini. Parlez-moi de votre activité et je vous aide à transformer votre idée en solution professionnelle.", contactCta: "Expliquer mon idée sur WhatsApp", footerServices: "Sites · Systèmes · Applications", footerBuilt: "Construit avec précision.", brandAlt: "Symbole géométrique de la marque", avatarAlt: "Tête 3D stylisée du développeur", contactAlt: "Sculpture abstraite d'anneaux entrelacés", maraAlt: "Capture d'une conversation WhatsApp avec Mara Hair", daniAlt: "Capture d'une conversation WhatsApp avec Dani Caye Beauty", cibellyAlt: "Capture de messages vocaux et de retours de Cibelly",
   },
   de: {
     project4Category: "Beauty- und Schulungswebsite",
@@ -279,7 +281,7 @@ const COPY: Record<LanguageCode, Copy> = {
     closeDetails: "Schließen",
     repoNoLink: "Dieses Projekt ist auf GitHub dokumentiert. Es gibt noch keine bestätigte öffentliche Demo.",
 
-    navServices: "Leistungen", navProjects: "Projekte", navFeedback: "Feedback", navProcess: "So funktioniert es", navContact: "Kontakt", chooseLanguage: "Sprache wählen", letsTalk: "Lass uns sprechen", openMenu: "Menü öffnen", closeMenu: "Menü schließen", mobileReferences: "Feedback", heroKicker: "WEBSITES • SYSTEME • APPS", heroWord1: "DIGITAL", heroWord2: "ZUM", heroWord3: "MERKEN.", heroIntro: "Ich entwickle maßgeschneiderte Websites, Systeme und Apps ohne komplizierte Abläufe. Sie erklären Ihre Idee und ich kümmere mich um den gesamten Prozess bis zur Übergabe.", heroOnline: "Online-Betreuung für Kunden in Brasilien und überall auf der Welt.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Websites, Systeme und Apps mit", heroBottomStrong: "Präsenz, Leistung und Präzision.", ctaServices: "Leistungen ansehen", ctaProjects: "Meine Projekte", ctaReferences: "Feedback ansehen", ctaIdea: "Meine Idee teilen", railPortfolio: "PORTFOLIO", railWhat: "MEIN ANGEBOT", railProcess: "SO FUNKTIONIERT ES", railSelection: "AUSWAHL", railFeedback: "KUNDENSTIMME", railQuestions: "FRAGEN", railContact: "KONTAKT", presenceEyebrow: "PRÄSENZ, DIE FUNKTIONIERT", introTitle: "Design und Code für Unternehmen, die nicht übersehen werden wollen.", introStatement: "Jedes Projekt beginnt mit einem klaren Ziel und endet mit einer Erfahrung, die sich natürlich anfühlt — und im Gedächtnis bleibt.", specialty1Title: "Websites und digitale Präsenz", specialty1Desc: "Um Marke, Leistungen und Produkte klar und professionell zu präsentieren.", specialty1a: "Portfolio-Website", specialty1b: "E-Commerce-Erstellung", specialty1c: "Digitale Speisekarte", specialty1d: "Onlineshops erstellen", specialty2Title: "Automatisierung und Verbindungen", specialty2Desc: "Um Kunden näher zu sein, wiederkehrende Aufgaben zu reduzieren und Tools zu verbinden.", specialty2a: "Bezahlte Werbung verwalten", specialty2b: "Automatisierung (WhatsApp, Telegram)", specialty2c: "API-Integration", specialty2d: "Intelligenter KI-Kundenservice", specialty3Title: "Management und Systeme", specialty3Desc: "Werkzeuge für Zahlen, Prozesse und klarere Entscheidungen.", specialty3a: "Finanzmanagement-Panel", specialty3b: "Administratives und Management-Dashboard", specialty3c: "Individuelle Systeme und Apps", processEyebrow: "OHNE KOMPLIKATIONEN", processTitle: "VON IHRER IDEE ZUM FERTIGEN PROJEKT.", step1Title: "Sie erzählen Ihre Idee", step1Desc: "Erklären Sie, was Sie brauchen, auch wenn Sie gerade erst anfangen.", step2Title: "Ich organisiere das Projekt", step2Desc: "Ich mache aus Ihrer Idee einen klaren Weg zur Umsetzung.", step3Title: "Sie verfolgen den Prozess", step3Desc: "Sie verfolgen jede Phase und entscheiden bei wichtigen Punkten mit.", step4Title: "Alles fertig", step4Desc: "Sie erhalten eine funktionierende, einsatzbereite Lösung.", selectionEyebrow: "AUSGEWÄHLTE PROJEKTE", projectsTitle: "Echte Projekte, einfach erklärt.", projectsIntro: "Wählen Sie ein Projekt, sehen Sie das Ergebnis und öffnen Sie die Website jederzeit.", projectLive: "LIVE-PROJEKT", viewProject: "Projekt ansehen", project1Category: "Professionelle Website", project1Desc: "Eine einfache Website, die den Salon präsentiert, Leistungen zeigt und den Kontakt erleichtert.", project2Category: "Individuelle Website", project2Desc: "Eine klare, elegante Website für Leistungen, Portfolio und einfache Buchungen.", project3Category: "Beauty- und Buchungswebsite", project3Desc: "Eine hochwertige Erfahrung für Leistungen, Marke und einfachere Online-Termine.", realReference: "ECHTE KUNDENSTIMME · MARA HAIR", feedbackTitle: "Was eine Kundin nach dem Projekt gesagt hat.", quote: "„Ich bin sehr glücklich mit Ihrer Arbeit“", maraCaption: "Nach der Übergabe erhaltene Nachricht · Mara Hair", daniCaption: "Feedback zum Projekt · Dani Caye Beauty", cibellyCaption: "Feedback zum Projekt · Cibelly Studio", questionsEyebrow: "VOR DEM START", faqTitle: "Häufige Fragen, einfache Antworten.", faq1q: "Muss ich Technik verstehen?", faq1a: "Nein. Sie erklären nur, was Sie möchten; ich kümmere mich um die Technik.", faq2q: "Muss ich Texte und Bilder fertig haben?", faq2a: "Nicht unbedingt. Wir ordnen das Vorhandene und legen gemeinsam fest, was noch fehlt.", faq3q: "Wie funktioniert die Begleitung?", faq3a: "Sie verfolgen jede Phase mit klaren Erklärungen und bestätigen wichtige Entscheidungen.", faq4q: "Arbeiten Sie mit anderen Ländern?", faq4a: "Ja. Ich arbeite online mit Kunden in Brasilien und überall auf der Welt.", faq5q: "Wie funktioniert das Angebot?", faq5a: "Sie erzählen Ihre Idee und ich erstelle ein klares, individuelles Angebot.", contactEyebrow: "WENN DIE IDEE ZÄHLT, ZÄHLT AUCH DIE AUSFÜHRUNG.", contactTitle: "Lassen Sie uns etwas schaffen, das Ihre Marke gerne unterschreibt.", contactDesc: "Sie müssen nicht mit allem fertig sein. Erzählen Sie mir von Ihrem Unternehmen und ich helfe, Ihre Idee in eine professionelle Lösung zu verwandeln.", contactCta: "Meine Idee über WhatsApp erklären", footerServices: "Websites · Systeme · Apps", footerBuilt: "Mit Präzision gebaut.", brandAlt: "Geometrisches Markensymbol", avatarAlt: "Stilisierter 3D-Kopf des Entwicklers", contactAlt: "Abstrakte Skulptur ineinandergreifender Ringe", maraAlt: "Screenshot eines WhatsApp-Gesprächs mit Mara Hair", daniAlt: "Screenshot eines WhatsApp-Gesprächs mit Dani Caye Beauty", cibellyAlt: "Screenshot von Sprachnachrichten und Feedback von Cibelly",
+    navServices: "Leistungen", navProjects: "Projekte", navFeedback: "Feedback", navProcess: "So funktioniert es", navContact: "Kontakt", chooseLanguage: "Sprache wählen", letsTalk: "Lass uns sprechen", openMenu: "Menü öffnen", closeMenu: "Menü schließen", mobileReferences: "Feedback", heroKicker: "WEBSITES • SYSTEME • APPS", heroWord1: "DIGITAL", heroWord2: "ZUM", heroWord3: "MERKEN.", heroIntro: "Ich entwickle maßgeschneiderte Websites, Systeme und Apps ohne komplizierte Abläufe. Sie erklären Ihre Idee und ich kümmere mich um den gesamten Prozess bis zur Übergabe.", heroOnline: "Online-Betreuung für Kunden in Brasilien und überall auf der Welt.", heroSignature: "NEXCODE SYSTEMS", heroBottom: "Ihre Dienstleistung zieht Kunden an und", heroBottomStrong: "Ihre Website schließt den Verkauf ab.", ctaServices: "Leistungen ansehen", ctaProjects: "Meine Projekte", ctaReferences: "Feedback ansehen", ctaIdea: "Meine Idee teilen", railPortfolio: "PORTFOLIO", railWhat: "MEIN ANGEBOT", railProcess: "SO FUNKTIONIERT ES", railSelection: "AUSWAHL", railFeedback: "KUNDENSTIMME", railQuestions: "FRAGEN", railContact: "KONTAKT", presenceEyebrow: "PRÄSENZ, DIE FUNKTIONIERT", introTitle: "Design und Code für Unternehmen, die nicht übersehen werden wollen.", introStatement: "Jedes Projekt beginnt mit einem klaren Ziel und endet mit einer Erfahrung, die sich natürlich anfühlt — und im Gedächtnis bleibt.", specialty1Title: "Websites und digitale Präsenz", specialty1Desc: "Um Marke, Leistungen und Produkte klar und professionell zu präsentieren.", specialty1a: "Portfolio-Website", specialty1b: "E-Commerce-Erstellung", specialty1c: "Digitale Speisekarte", specialty1d: "Onlineshops erstellen", specialty1TermA: "Lebenslanges Hosting", specialty1TermB: "Einmalzahlung", specialty1TermC: "Keine Monatsgebühren", specialty1TermD: "Zahlung erst nach Fertigstellung", specialty2Title: "Automatisierung und Verbindungen", specialty2Desc: "Um Kunden näher zu sein, wiederkehrende Aufgaben zu reduzieren und Tools zu verbinden.", specialty2a: "Bezahlte Werbung verwalten", specialty2b: "Automatisierung (WhatsApp, Telegram)", specialty2c: "API-Integration", specialty2d: "Intelligenter KI-Kundenservice", specialty3Title: "Management und Systeme", specialty3Desc: "Werkzeuge für Zahlen, Prozesse und klarere Entscheidungen.", specialty3a: "Finanzmanagement-Panel", specialty3b: "Administratives und Management-Dashboard", specialty3c: "Individuelle Systeme und Apps", specialty3d: "SaaS-App-Entwicklung", processEyebrow: "OHNE KOMPLIKATIONEN", processTitle: "VON IHRER IDEE ZUM FERTIGEN PROJEKT.", step1Title: "Sie erzählen Ihre Idee", step1Desc: "Erklären Sie, was Sie brauchen, auch wenn Sie gerade erst anfangen.", step2Title: "Ich organisiere das Projekt", step2Desc: "Ich mache aus Ihrer Idee einen klaren Weg zur Umsetzung.", step3Title: "Sie verfolgen den Prozess", step3Desc: "Sie verfolgen jede Phase und entscheiden bei wichtigen Punkten mit.", step4Title: "Alles fertig", step4Desc: "Sie erhalten eine funktionierende, einsatzbereite Lösung.", selectionEyebrow: "AUSGEWÄHLTE PROJEKTE", projectsTitle: "Echte Projekte, einfach erklärt.", projectsIntro: "Wählen Sie ein Projekt, sehen Sie das Ergebnis und öffnen Sie die Website jederzeit.", projectLive: "LIVE-PROJEKT", viewProject: "Projekt ansehen", project1Category: "Professionelle Website", project1Desc: "Eine einfache Website, die den Salon präsentiert, Leistungen zeigt und den Kontakt erleichtert.", project2Category: "Individuelle Website", project2Desc: "Eine klare, elegante Website für Leistungen, Portfolio und einfache Buchungen.", project3Category: "Beauty- und Buchungswebsite", project3Desc: "Eine hochwertige Erfahrung für Leistungen, Marke und einfachere Online-Termine.", realReference: "ECHTE KUNDENSTIMME · MARA HAIR", feedbackTitle: "Was eine Kundin nach dem Projekt gesagt hat.", quote: "„Ich bin sehr glücklich mit Ihrer Arbeit“", maraCaption: "Nach der Übergabe erhaltene Nachricht · Mara Hair", daniCaption: "Feedback zum Projekt · Dani Caye Beauty", cibellyCaption: "Feedback zum Projekt · Cibelly Studio", questionsEyebrow: "VOR DEM START", faqTitle: "Häufige Fragen, einfache Antworten.", faq1q: "Muss ich Technik verstehen?", faq1a: "Nein. Sie erklären nur, was Sie möchten; ich kümmere mich um die Technik.", faq2q: "Muss ich Texte und Bilder fertig haben?", faq2a: "Nicht unbedingt. Wir ordnen das Vorhandene und legen gemeinsam fest, was noch fehlt.", faq3q: "Wie funktioniert die Begleitung?", faq3a: "Sie verfolgen jede Phase mit klaren Erklärungen und bestätigen wichtige Entscheidungen.", faq4q: "Arbeiten Sie mit anderen Ländern?", faq4a: "Ja. Ich arbeite online mit Kunden in Brasilien und überall auf der Welt.", faq5q: "Wie funktioniert das Angebot?", faq5a: "Sie erzählen Ihre Idee und ich erstelle ein klares, individuelles Angebot.", contactEyebrow: "WENN DIE IDEE ZÄHLT, ZÄHLT AUCH DIE AUSFÜHRUNG.", contactTitle: "Lassen Sie uns etwas schaffen, das Ihre Marke gerne unterschreibt.", contactDesc: "Sie müssen nicht mit allem fertig sein. Erzählen Sie mir von Ihrem Unternehmen und ich helfe, Ihre Idee in eine professionelle Lösung zu verwandeln.", contactCta: "Meine Idee über WhatsApp erklären", footerServices: "Websites · Systeme · Apps", footerBuilt: "Mit Präzision gebaut.", brandAlt: "Geometrisches Markensymbol", avatarAlt: "Stilisierter 3D-Kopf des Entwicklers", contactAlt: "Abstrakte Skulptur ineinandergreifender Ringe", maraAlt: "Screenshot eines WhatsApp-Gesprächs mit Mara Hair", daniAlt: "Screenshot eines WhatsApp-Gesprächs mit Dani Caye Beauty", cibellyAlt: "Screenshot von Sprachnachrichten und Feedback von Cibelly",
   },
 };
 
@@ -296,20 +298,20 @@ const WHATSAPP_MESSAGES: Record<LanguageCode, string> = {
 const INSTAGRAM_URL = "https://www.instagram.com/nexcode_systems/";
 
 const projectData = [
-  { number: "01", title: "Shine Brazilian Salon", group: "beauty", categoryKey: "project1Category", descriptionKey: "project1Desc", image: "/assets/shine-editorial-material.png", url: "https://www.shinebraziliansalon.com.au", palette: "sand", statusKey: "projectLive", coverMode: "remote" },
-  { number: "02", title: "Dani Caye Beauty", group: "beauty", categoryKey: "project2Category", descriptionKey: "project2Desc", image: "/assets/dani-editorial-material.png", url: "https://www.danicayebeauty.com/", palette: "rose", statusKey: "projectLive", coverMode: "remote" },
+  { number: "01", title: "Shine Brazilian Salon", group: "beauty", categoryKey: "project1Category", descriptionKey: "project1Desc", image: "/assets/shine-editorial-material.png", url: "https://www.shinebraziliansalon.com.au", palette: "sand", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-shine-brazilian-salon.jpg" },
+  { number: "02", title: "Dani Caye Beauty", group: "beauty", categoryKey: "project2Category", descriptionKey: "project2Desc", image: "/assets/dani-editorial-material.png", url: "https://www.danicayebeauty.com/", palette: "rose", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-dani-caye-beauty.png" },
   { number: "03", title: "Cibelly Studio", group: "beauty", categoryKey: "project3Category", descriptionKey: "project3Desc", image: "/assets/cibelly-cover-hero.webp", url: "https://cibellystudi-dxsgadjg.manus.space", palette: "clay", statusKey: "projectLive", coverMode: "remote" },
-  { number: "04", title: "Bella Beauty Brazil", group: "beauty", categoryKey: "project4Category", descriptionKey: "project4Desc", image: "/assets/project-bella-beauty-brazil.svg", url: "https://bella-beauty-brazil.vercel.app/", palette: "bella", statusKey: "projectLive", coverMode: "remote" },
-  { number: "05", title: "Magic Hands Clinic", group: "beauty", categoryKey: "project5Category", descriptionKey: "project5Desc", image: "/assets/project-magic-hands-clinic.svg", url: "https://site-sheila-wjra.vercel.app", palette: "magic", statusKey: "projectPreview", coverMode: "remote" },
+  { number: "04", title: "Bella Beauty Brazil", group: "beauty", categoryKey: "project4Category", descriptionKey: "project4Desc", image: "/assets/project-bella-beauty-brazil.svg", url: "https://bella-beauty-brazil.vercel.app/", palette: "bella", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-bella-beauty-brazil.png" },
+  { number: "05", title: "Magic Hands Clinic", group: "beauty", categoryKey: "project5Category", descriptionKey: "project5Desc", image: "/assets/project-magic-hands-clinic.svg", url: "https://site-sheila-wjra.vercel.app", palette: "magic", statusKey: "projectPreview", coverMode: "local", coverPath: "/assets/project-hero-magic-hands-clinic.jpg" },
   { number: "06", title: "ALL Integrative", group: "health", categoryKey: "project6Category", descriptionKey: "project6Desc", image: "/assets/project-all-integrative.svg", url: "https://www.allintegrative.site/", palette: "sage", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-all-integrative.webp" },
-  { number: "07", title: "Studio Mariane Brito", group: "beauty", categoryKey: "project7Category", descriptionKey: "project7Desc", image: "/assets/project-studio-mariane-brito.svg", url: "https://marianespa-crcp32cn.manus.space/", palette: "mariane", statusKey: "projectLive", coverMode: "remote" },
+  { number: "07", title: "Studio Mariane Brito", group: "beauty", categoryKey: "project7Category", descriptionKey: "project7Desc", image: "/assets/project-studio-mariane-brito.svg", url: "https://marianespa-crcp32cn.manus.space/", palette: "mariane", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-studio-mariane-brito.png" },
   { number: "08", title: "InslandTour", group: "travel", categoryKey: "project8Category", descriptionKey: "project8Desc", image: "/assets/project-inslandtour.svg", url: "https://fuzzy-friend-connect.lovable.app", palette: "travel", statusKey: "projectPreview", coverMode: "local", coverPath: "/assets/project-hero-inslandtour.webp" },
-  { number: "09", title: "Marian Travel Experience", group: "travel", categoryKey: "project9Category", descriptionKey: "project9Desc", image: "/assets/project-preview-placeholder.svg", url: "https://mariantrip-ynjer5ku.manus.space/", palette: "travel", statusKey: "projectLive", coverMode: "remote" },
+  { number: "09", title: "Marian Travel Experience", group: "travel", categoryKey: "project9Category", descriptionKey: "project9Desc", image: "/assets/project-preview-placeholder.svg", url: "https://mariantrip-ynjer5ku.manus.space/", palette: "travel", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-marian-travel.png" },
   { number: "10", title: "Jarlene Chaves Beauty", group: "beauty", categoryKey: "project10Category", descriptionKey: "project10Desc", image: "/assets/project-jarlene-chaves.svg", url: "https://jarlene-chaves-beauty.vercel.app/", palette: "rose", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-jarlene-chaves.webp" },
-  { number: "11", title: "Hair Brazil Extensions", group: "beauty", categoryKey: "project11Category", descriptionKey: "project11Desc", image: "/assets/project-preview-placeholder.svg", url: "https://hair-brazil-extensions-two.vercel.app/", palette: "sand", statusKey: "projectLive", coverMode: "remote" },
+  { number: "11", title: "Hair Brazil Extensions", group: "beauty", categoryKey: "project11Category", descriptionKey: "project11Desc", image: "/assets/project-preview-placeholder.svg", url: "https://hair-brazil-extensions-two.vercel.app/", palette: "sand", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-hair-brazil.jpg" },
   { number: "12", title: "Le Jardin Spa", group: "beauty", categoryKey: "project12Category", descriptionKey: "project12Desc", image: "/assets/project-le-jardin-spa.svg", url: "https://www.lejardimspa.site/", palette: "spa", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-le-jardin-spa.webp" },
   { number: "13", title: "Josyenne Rodrigues Nails", group: "beauty", categoryKey: "project13Category", descriptionKey: "project13Desc", image: "/assets/project-josyenne-rodrigues.svg", url: "https://site-josy-two.vercel.app/", palette: "rose", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-josyenne.webp" },
-  { number: "14", title: "Silvia Braga — Fênix Spa", group: "beauty", categoryKey: "project14Category", descriptionKey: "project14Desc", image: "https://www.silviabraga.com/assets/fenix/brand/silvia-jaleco-fenix-hero.png", url: "https://www.silviabraga.com/", palette: "spa", statusKey: "projectLive", coverMode: "remote" },
+  { number: "14", title: "Silvia Braga — Fênix Spa", group: "beauty", categoryKey: "project14Category", descriptionKey: "project14Desc", image: "https://www.silviabraga.com/assets/fenix/brand/silvia-jaleco-fenix-hero.png", url: "https://www.silviabraga.com/", palette: "spa", statusKey: "projectLive", coverMode: "local", coverPath: "/assets/project-hero-silvia-braga.jpg" },
 ];
 
 const projectGroups = [
@@ -319,9 +321,9 @@ const projectGroups = [
 ] as const;
 
 const specialties = [
-  { index: "01", titleKey: "specialty1Title", descriptionKey: "specialty1Desc", itemKeys: ["specialty1a", "specialty1b", "specialty1c", "specialty1d"], icon: <Layers3 aria-hidden="true" /> },
-  { index: "02", titleKey: "specialty2Title", descriptionKey: "specialty2Desc", itemKeys: ["specialty2a", "specialty2b", "specialty2c", "specialty2d"], icon: <MessageCircle aria-hidden="true" /> },
-  { index: "03", titleKey: "specialty3Title", descriptionKey: "specialty3Desc", itemKeys: ["specialty3a", "specialty3b", "specialty3c"], icon: <Code2 aria-hidden="true" /> },
+  { index: "01", titleKey: "specialty1Title", descriptionKey: "specialty1Desc", itemKeys: ["specialty1a", "specialty1b", "specialty1c", "specialty1d"], termKeys: ["specialty1TermA", "specialty1TermB", "specialty1TermC", "specialty1TermD"], icon: <Layers3 aria-hidden="true" /> },
+  { index: "02", titleKey: "specialty2Title", descriptionKey: "specialty2Desc", itemKeys: ["specialty2a", "specialty2b", "specialty2c", "specialty2d"], termKeys: [], icon: <MessageCircle aria-hidden="true" /> },
+  { index: "03", titleKey: "specialty3Title", descriptionKey: "specialty3Desc", itemKeys: ["specialty3a", "specialty3b", "specialty3c", "specialty3d"], termKeys: [], icon: <Code2 aria-hidden="true" /> },
 ];
 
 const processSteps = [
@@ -331,64 +333,6 @@ const processSteps = [
 const faqItems = [
   ["tecnologia", "faq1q", "faq1a"], ["materiais", "faq2q", "faq2a"], ["acompanhamento", "faq3q", "faq3a"], ["outros-paises", "faq4q", "faq4a"], ["orcamento", "faq5q", "faq5a"],
 ] as const;
-
-function useAvatarTracking() {
-  const avatarRef = useRef<HTMLDivElement>(null);
-  const target = useRef({ x: 0, y: 0 });
-  const current = useRef({ x: 0, y: 0 });
-
-  useEffect(() => {
-    let animationFrame = 0;
-
-    const animate = () => {
-      current.current.x += (target.current.x - current.current.x) * 0.14;
-      current.current.y += (target.current.y - current.current.y) * 0.14;
-
-      const node = avatarRef.current;
-      if (node) {
-        node.style.setProperty("--track-x", `${current.current.x}`);
-        node.style.setProperty("--track-y", `${current.current.y}`);
-      }
-
-      animationFrame = window.requestAnimationFrame(animate);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      target.current = {
-        x: Math.max(-1, Math.min(1, (event.clientX / window.innerWidth - 0.5) * 2)),
-        y: Math.max(-1, Math.min(1, (event.clientY / window.innerHeight - 0.5) * 2)),
-      };
-    };
-
-    const reset = () => {
-      target.current = { x: 0, y: 0 };
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("blur", reset);
-    animationFrame = window.requestAnimationFrame(animate);
-
-    return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("blur", reset);
-      window.cancelAnimationFrame(animationFrame);
-    };
-  }, []);
-
-  const setTrackingPoint = (clientX: number, clientY: number, strength = 1) => {
-    target.current = {
-      x: Math.max(-1, Math.min(1, (clientX / window.innerWidth - 0.5) * 2 * strength)),
-      y: Math.max(-1, Math.min(1, (clientY / window.innerHeight - 0.5) * 2 * strength)),
-    };
-  };
-
-  const resetTracking = () => {
-    target.current = { x: 0, y: 0 };
-  };
-
-  return { avatarRef, setTrackingPoint, resetTracking };
-}
 
 // Mostra uma captura da página inicial e usa uma imagem local se a captura não carregar.
 function ProjectCoverImage({ url, fallback, preferLocal = false, coverPath }: { url: string; fallback: string; preferLocal?: boolean; coverPath?: string }) {
@@ -442,11 +386,10 @@ function ProjectCoverImage({ url, fallback, preferLocal = false, coverPath }: { 
 }
 
 export default function Home() {
-  const { avatarRef, setTrackingPoint, resetTracking } = useAvatarTracking();
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
+  const [heroPage, setHeroPage] = useState(0);
   const [language, setLanguage] = useState<LanguageCode>(() => {
     const saved = window.localStorage.getItem("nexcode-language") as LanguageCode | null;
     return saved && LANGUAGE_OPTIONS.some((option) => option.value === saved) ? saved : "pt-BR";
@@ -459,12 +402,23 @@ export default function Home() {
     category: t(project.categoryKey),
     description: t(project.descriptionKey),
   }));
+  const heroFeatured = ["Cibelly Studio", "Marian Travel Experience", "Bella Beauty Brazil", "Silvia Braga — Fênix Spa", "Shine Brazilian Salon", "Dani Caye Beauty", "Magic Hands Clinic", "ALL Integrative", "Studio Mariane Brito", "InslandTour", "Hair Brazil Extensions", "Le Jardin Spa", "Josyenne Rodrigues Nails", "Jarlene Chaves Beauty"];
+  const heroProjects = [
+    ...heroFeatured.flatMap((title) => localizedProjects.find((project) => project.title === title) ?? []),
+    ...localizedProjects.filter((project) => !heroFeatured.includes(project.title)),
+  ];
+  const heroPageSize = 3;
+  const heroPageCount = Math.ceil(heroProjects.length / heroPageSize);
+  const heroVisibleProjects = heroProjects.slice(heroPage * heroPageSize, heroPage * heroPageSize + heroPageSize);
+  const heroPrevPage = () => setHeroPage((page) => (page - 1 + heroPageCount) % heroPageCount);
+  const heroNextPage = () => setHeroPage((page) => (page + 1) % heroPageCount);
   const detailedProject = localizedProjects.find((project) => project.title === selectedProject);
   const localizedSpecialties = specialties.map((item) => ({
     ...item,
     title: t(item.titleKey),
     description: t(item.descriptionKey),
     items: item.itemKeys.map(t),
+    terms: item.termKeys.map(t),
   }));
 
   useEffect(() => {
@@ -487,7 +441,7 @@ export default function Home() {
   }, [selectedProject]);
 
   useEffect(() => {
-    const onScroll = () => setShowBackToTop(window.scrollY > 520);
+    const onScroll = () => setShowBackToTop(window.scrollY > 520 && window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 80);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -518,25 +472,12 @@ export default function Home() {
     return () => desktopLayout.removeEventListener("change", closeMenuOnDesktop);
   }, []);
 
-  const onTouchStart = (event: React.TouchEvent<HTMLElement>) => {
-    const touch = event.touches[0];
-    touchStart.current = { x: touch.clientX, y: touch.clientY };
-  };
-
-  const onTouchMove = (event: React.TouchEvent<HTMLElement>) => {
-    const start = touchStart.current;
-    const touch = event.touches[0];
-    if (!start || !touch) return;
-
-    const horizontalIntent = Math.abs(touch.clientX - start.x) > Math.abs(touch.clientY - start.y);
-    if (horizontalIntent) setTrackingPoint(touch.clientX, touch.clientY, 1.16);
-  };
 
   const fadeUp = {
-    initial: { opacity: 0, y: 22 },
+    initial: { opacity: 0, y: 36 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.25 },
-    transition: { duration: 0.72, ease: [0.23, 1, 0.32, 1] },
+    transition: { duration: 0.7, ease: [0.23, 1, 0.32, 1] },
   } as const;
 
   return (
@@ -595,10 +536,6 @@ export default function Home() {
           id="inicio"
           className="hero-section"
           aria-labelledby="hero-title"
-          onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={resetTracking}
-          onTouchCancel={resetTracking}
         >
           <div className="hero-rail" aria-hidden="true">
             <span>01</span>
@@ -630,25 +567,50 @@ export default function Home() {
             <span>{t("heroOnline")}</span>
           </motion.div>
 
-          <div className="hero-avatar-stage" aria-label="Avatar interativo do desenvolvedor">
-            <div className="avatar-orbit orbit-one" aria-hidden="true" />
-            <div className="avatar-orbit orbit-two" aria-hidden="true" />
-            <div className="avatar-track" ref={avatarRef}>
-              <div className="avatar-shadow" aria-hidden="true" />
-              <div className="avatar-head-window">
-                <img
-                  className="avatar-image"
-                  src="/assets/avatar-head-cartoon-user.png"
-                  alt={t("avatarAlt")}
-                />
-                <div className="eye-tracker" aria-hidden="true">
-                  <span className="eye-pupil eye-pupil-left" />
-                  <span className="eye-pupil eye-pupil-right" />
-                </div>
+          <div className="hero-sites" aria-label="Sites criados">
+            <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.3 }}>
+              <p className="hero-sites-eyebrow">
+                <span>{t("railPortfolio")}</span>
+                <i aria-hidden="true" />
+                <span className="hero-sites-count">{localizedProjects.length}</span>
+              </p>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.ul
+                  key={heroPage}
+                  className="hero-sites-list"
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -24 }}
+                  transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+                >
+                  {heroVisibleProjects.map((project) => (
+                    <li key={project.number}>
+                      <a className="hero-site-row" href={project.url} target="_blank" rel="noreferrer" aria-label={`Abrir ${project.title}`}>
+                        <span className="hero-site-thumb">
+                          <img src={project.coverMode === "local" ? (project.coverPath ?? project.image) : project.image} alt="" loading="lazy" />
+                        </span>
+                        <span className="hero-site-info">
+                          <span className="hero-site-number">{project.number}</span>
+                          <strong>{project.title}</strong>
+                        </span>
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </motion.ul>
+              </AnimatePresence>
+              <div className="hero-sites-nav">
+                <button type="button" className="hero-sites-arrow" onClick={heroPrevPage} aria-label="Ver sites anteriores">
+                  <ArrowLeft aria-hidden="true" />
+                </button>
+                <span className="hero-sites-pages">{heroPage + 1} / {heroPageCount}</span>
+                <button type="button" className="hero-sites-arrow" onClick={heroNextPage} aria-label="Ver próximos sites">
+                  <ArrowRight aria-hidden="true" />
+                </button>
               </div>
-              <div className="avatar-glint" aria-hidden="true" />
-            </div>
+            </motion.div>
           </div>
+
           <p className="hero-signature">{t("heroSignature")}</p>
 
           <motion.div
@@ -700,10 +662,10 @@ export default function Home() {
               <motion.article
                 className="specialty-item"
                 key={item.title}
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6, delay: index * 0.07, ease: [0.23, 1, 0.32, 1] }}
+                transition={{ duration: 0.7, delay: index * 0.08, ease: [0.23, 1, 0.32, 1] }}
               >
                 <div className="specialty-index">{item.index}</div>
                 <div className="specialty-icon">{item.icon}</div>
@@ -713,6 +675,11 @@ export default function Home() {
                   <ul className="specialty-services">
                     {item.items.map((service) => <li key={service}>{service}</li>)}
                   </ul>
+                  {item.terms.length > 0 && (
+                    <ul className="specialty-terms">
+                      {item.terms.map((term) => <li key={term}>{term}</li>)}
+                    </ul>
+                  )}
                 </div>
                 <MoveDownRight className="specialty-arrow" aria-hidden="true" />
               </motion.article>
@@ -731,7 +698,11 @@ export default function Home() {
             <h2 id="process-title">{t("processTitle")}</h2>
           </motion.div>
           <div className="process-list">
-            {processSteps.map(([number, titleKey, descKey]) => <article key={number}><span>{number}</span><h3>{t(titleKey)}</h3><p>{t(descKey)}</p></article>)}
+            {processSteps.map(([number, titleKey, descKey], index) => (
+              <motion.article key={number} {...fadeUp} transition={{ ...fadeUp.transition, delay: index * 0.09 }} whileHover={{ y: -4 }}>
+                <span>{number}</span><h3>{t(titleKey)}</h3><p>{t(descKey)}</p>
+              </motion.article>
+            ))}
           </div>
         </section>
 
@@ -751,27 +722,31 @@ export default function Home() {
             </motion.p>
           </div>
 
-          <nav className="project-category-nav" aria-label={t("projectGroupsNav")}>
+          <motion.nav className="project-category-nav" aria-label={t("projectGroupsNav")} {...fadeUp}>
             {projectGroups.map((group) => (
               <a className="project-category-link" href={`#${group.id}`} key={group.id}>
                 {t(group.titleKey)}
                 <span>{String(localizedProjects.filter((project) => project.group === group.key).length).padStart(2, "0")}</span>
               </a>
             ))}
-          </nav>
+          </motion.nav>
           <div className="project-group-list">
             {projectGroups.map((group) => (
               <section className="project-group" id={group.id} key={group.id} aria-labelledby={`${group.id}-title`}>
-                <div className="project-group-heading">
+                <motion.div className="project-group-heading" {...fadeUp}>
                   <h3 id={`${group.id}-title`}>{t(group.titleKey)}</h3>
                   <span>{String(localizedProjects.filter((project) => project.group === group.key).length).padStart(2, "0")}</span>
-                </div>
+                </motion.div>
                 <div className="project-list">
-                  {localizedProjects.filter((project) => project.group === group.key).map((project) => (
+                  {localizedProjects.filter((project) => project.group === group.key).map((project, index) => (
               <motion.article
                 className={`project-card project-${project.palette}`}
                 key={project.title}
-                transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+                initial={{ opacity: 0, y: 32, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileHover={{ y: -10 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: (index % 3) * 0.1, ease: [0.23, 1, 0.32, 1] }}
               >
                 {project.url ? (
                   <a className="project-visual" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${t("viewProject")}: ${project.title}`}>
