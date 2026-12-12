@@ -197,7 +197,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-rail-dark { color: #e0e0e0; }
 .projects-heading { display: grid; gap: 35px; grid-template-columns: minmax(0, 2fr) minmax(260px, .7fr); margin-left: 11vw; position: relative; }
 .projects-heading .section-rail { left: -11vw; top: 10px; }
-.projects-heading h2 { background: linear-gradient(180deg, #ffffff 0%, #d9d9d9 55%, #a8a8a8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; max-width: 770px; }
+.projects-heading h2 { background: linear-gradient(180deg, #ffffff 0%, #d9d9d9 55%, #a8a8a8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; max-width: 770px; padding-bottom: .14em; }
 .eyebrow-light { color: #e0e0e0; margin-bottom: 24px; }
 .projects-heading > p { align-self: end; color: rgba(247,247,247,.64); font-size: 13px; line-height: 1.5; margin: 0 0 6px; max-width: 260px; }
 .project-category-nav { display: flex; flex-wrap: wrap; gap: 11px; max-width: 1280px; margin: 48px auto 0; position: relative; }
