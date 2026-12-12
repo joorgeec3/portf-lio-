@@ -640,12 +640,24 @@ export default function Home() {
               {t("heroBottom")} <strong>{t("heroBottomStrong")}</strong>
             </p>
             <div className="hero-actions">
-              <a className="hero-services-cta" href="#sobre" onClick={(event) => { event.preventDefault(); setAboutOpen(true); }}>
-                <span>{t("navAbout")}</span>
+              <a className="hero-services-cta" href="#especialidades">
+                <span>{t("ctaServices")}</span>
                 <ArrowDownRight aria-hidden="true" />
               </a>
-              <a className="hero-projects-cta" href="#duvidas">
+              <a className="hero-projects-cta" href="#projetos">
+                <span>{t("ctaProjects")}</span>
+                <ArrowDownRight aria-hidden="true" />
+              </a>
+              <a className="hero-reference-cta" href="#depoimento">
+                <span>{t("ctaReferences")}</span>
+                <ArrowDownRight aria-hidden="true" />
+              </a>
+              <a className="hero-services-cta" href="#duvidas">
                 <span>{t("ctaQuestions")}</span>
+                <ArrowDownRight aria-hidden="true" />
+              </a>
+              <a className="hero-projects-cta" href="#sobre" onClick={(event) => { event.preventDefault(); setAboutOpen(true); }}>
+                <span>{t("navAbout")}</span>
                 <ArrowDownRight aria-hidden="true" />
               </a>
               <a className="primary-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
