@@ -434,6 +434,14 @@ button.project-card-link { border:0; cursor:pointer; }
 .project-modal-status { font:700 11px/1.4 'Archivo',sans-serif; text-transform:uppercase; letter-spacing:.09em; }
 .project-modal-close { cursor:pointer; border:0; background:#0b0b0b; color:white; position:absolute; right:12px; top:12px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; }
 .project-modal-close svg { width:19px; height:19px; }
+.about-modal { background:#ffffff; color:#222222; width:min(95vw,600px); max-height:min(90vh,820px); overflow-y:auto; position:relative; box-shadow:0 24px 80px rgba(0,0,0,.3); padding:clamp(28px,5vw,44px); text-align:center; border-top:4px solid var(--accent); }
+.about-eyebrow { font-family:"Archivo",sans-serif; font-size:10px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--accent-deep); }
+.about-modal h2 { color:#151515; font-family:Georgia,serif; font-style:italic; font-size:clamp(1.9rem,4vw,2.6rem); letter-spacing:-.04em; line-height:1.05; margin:10px 0 0; }
+.about-greeting { font-family:Georgia,serif; font-style:italic; font-size:19px; color:#222222; margin:16px 0 20px; }
+.about-text { text-align:left; }
+.about-text p { color:#444444; font-size:16px; line-height:1.65; margin:0 0 14px; }
+.about-image { width:220px; max-width:72%; display:block; margin:26px auto 0; border-radius:20px; border:1px solid var(--line); }
+@media (max-width:640px) { .about-image { width:180px; } }
 
 /* Galeria de cinco prints reais enviados pelos clientes (14/10/2026). */
 .feedback-section .reference-layout { gap: clamp(28px,5vw,90px); grid-template-columns:minmax(0,.93fr) minmax(250px,.7fr); }
