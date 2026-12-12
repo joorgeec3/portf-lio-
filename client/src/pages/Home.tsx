@@ -613,6 +613,7 @@ export default function Home() {
             </motion.div>
           </div>
 
+          <div className="hero-footer">
           <p className="hero-signature">{t("heroSignature")}</p>
 
           <motion.div
@@ -651,6 +652,7 @@ export default function Home() {
               </a>
             </div>
           </motion.div>
+          </div>
         </section>
 
         <section id="especialidades" className="intro-section" aria-labelledby="intro-title">
@@ -860,7 +862,6 @@ export default function Home() {
         </section>
 
         <section id="contato" className="contact-section" aria-labelledby="contact-title">
-          <img className="contact-art" src="/assets/contact-orbit-sculpture.png" alt={t("contactAlt")} />
           <div className="section-rail" aria-hidden="true">
             <span>07</span>
             <i />
