@@ -451,6 +451,8 @@ button.project-card-link { border:0; cursor:pointer; }
 .reviews-stars { color:var(--gold); display:flex; gap:4px; }
 .reviews-stars svg { height:26px; width:26px; }
 .reviews-strip-text { color:#151515; font-family:"Archivo",sans-serif; font-size:17px; font-weight:800; letter-spacing:-.01em; margin:0; }
+.reviews-strip-link { text-decoration:none; transition:color .25s ease; }
+.reviews-strip-link:hover { color:var(--accent-deep); text-decoration:underline; text-underline-offset:4px; }
 .reviews-strip-cta { align-items:center; background:linear-gradient(135deg,#0a5c4c,#06382e); border-radius:999px; box-shadow:0 10px 24px rgba(10,92,76,.22); color:#ffffff; display:inline-flex; font-family:"Archivo",sans-serif; font-size:11px; font-weight:800; gap:10px; letter-spacing:.12em; padding:14px 22px; text-decoration:none; text-transform:uppercase; transition:transform .25s ease, box-shadow .25s ease; }
 .reviews-strip-cta:hover { box-shadow:0 14px 30px rgba(10,92,76,.3); transform:translateY(-2px); }
 .reviews-strip-cta svg { height:16px; width:16px; }
