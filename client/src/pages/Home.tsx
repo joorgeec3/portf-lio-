@@ -674,10 +674,6 @@ export default function Home() {
               </div>
             </div>
             <a className="reviews-strip-text reviews-strip-link" href="https://g.page/r/CVXi5YcE24pTECE" target="_blank" rel="noreferrer">{t("reviewsTitle")}</a>
-            <a className="reviews-strip-cta" href="https://g.page/r/CVXi5YcE24pTECE/review" target="_blank" rel="noreferrer">
-              <span>{t("reviewsCta")}</span>
-              <ArrowUpRight aria-hidden="true" />
-            </a>
           </motion.div>
         </section>
 
